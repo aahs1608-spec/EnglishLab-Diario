@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>EnglishLab • Diario</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            cyber: {
+              bg: '#060a14',
+              card: 'rgba(15, 23, 42, 0.72)',
+              cyan: '#22d3ee',
+              blue: '#3b82f6',
+              violet: '#8b5cf6',
+              emerald: '#10b981'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-main: #060a14;
+      --bg-grad-1: rgba(34, 211, 238, 0.16);
+      --bg-grad-2: rgba(139, 92, 246, 0.16);
+      --glass-bg: rgba(15, 23, 42, 0.74);
+      --glass-border: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    html.light {
+      --bg-main: #f1f5f9;
+      --bg-grad-1: rgba(14, 165, 233, 0.14);
+      --bg-grad-2: rgba(124, 58, 237, 0.12);
+      --glass-bg: rgba(255, 255, 255, 0.84);
+      --glass-border: rgba(15, 23, 42, 0.12);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 8%, var(--bg-grad-1) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, var(--bg-grad-2) 0%, transparent 42%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+    }
+
+    .perspective { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up { animation: fadeUp 0.25s ease forwards; }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      70% { box-shadow: 0 0 0 16px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .mic-recording { animation: pulseRing 1.4s infinite; }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen pb-24 pt-16 selection:bg-cyan-500/30">
+
+  <!-- TOP HEADER -->
+  <header class="glass fixed top-0 left-0 right-0 z-40 h-16 px-4 flex items-center justify-between border-b">
+    <div class="flex items-center gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 flex items-center justify-center font-extrabold text-white text-sm shadow-lg shadow-cyan-500/25">
+        EN
+      </div>
+      <div>
+        <h1 class="text-sm font-extrabold leading-tight tracking-tight">EnglishLab • Diario</h1>
+        <p class="text-[11px] opacity-70 leading-tight">De cero hasta C1</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <div class="glass px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1" title="Racha diaria">
+        <span>🔥</span><span id="topStreak">1</span>
+      </div>
+      <div class="glass px-2.5 py-1 rounded-full text-xs font-bold flex items-center gap-1" title="Puntos XP">
+        <span>⚡</span><span id="topXP">0</span>
+      </div>
+      <button id="themeToggle" class="glass w-9 h-9 rounded-xl flex items-center justify-center text-base active:scale-95 transition" aria-label="Cambiar tema">
+        🌙
+      </button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-lg mx-auto px-4 pt-3">
+
+    <!-- ==================== TAB 1: INICIO / MAPA ==================== -->
+    <section id="tab-home" class="tab-screen animate-fade-up space-y-4">
+      <!-- Hero Card -->
+      <div class="glass rounded-3xl p-5 border-cyan-500/30 relative overflow-hidden">
+        <div class="absolute -right-10 -top-10 w-36 h-36 bg-cyan-500/15 rounded-full blur-2xl pointer-events-none"></div>
+        <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-cyan-400 mb-1">100% Offline • Audio + Voz</span>
+        <h2 class="text-2xl font-extrabold tracking-tight">¡Hola, Andrés!</h2>
+        <p class="text-xs opacity-75 mt-1">Tu ruta completa desde cero hasta el nivel avanzado C1. Avanza 30 minutos al día.</p>
+
+        <div class="mt-4">
+          <div class="flex justify-between text-xs font-semibold mb-1.5">
+            <span>Nivel A1 (Semanas 1–4)</span>
+            <span id="homeA1Pct">0%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-800/60 dark:bg-slate-800 overflow-hidden border border-white/10">
+            <div id="homeA1Bar" class="h-full w-0 bg-gradient-to-r from-cyan-400 via-blue-500 to-emerald-400 transition-all duration-500"></div>
+          </div>
+        </div>
+
+        <button id="btnGoToday" class="mt-4 w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-blue-500 to-violet-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 active:scale-[0.98] transition">
+          ▶️ Ir al Día 1
+        </button>
+      </div>
+
+      <!-- Roadmap A1 -> C1 -->
+      <div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider opacity-70 mb-2 px-1">Mapa de Niveles hasta C1</h3>
+        <div class="space-y-2.5" id="roadmapContainer"></div>
+      </div>
+
+      <!-- Selector de Semanas (Nivel A1) -->
+      <div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wider opacity-70 mb-2 px-1">Días del Nivel A1 (30 días)</h3>
+        <div class="grid grid-cols-4 gap-1.5 p-1 glass rounded-2xl mb-3">
+          <button class="week-tab py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white" data-week="1">Sem 1</button>
+          <button class="week-tab py-2 rounded-xl text-xs font-bold opacity-70" data-week="2">Sem 2</button>
+          <button class="week-tab py-2 rounded-xl text-xs font-bold opacity-70" data-week="3">Sem 3</button>
+          <button class="week-tab py-2 rounded-xl text-xs font-bold opacity-70" data-week="4">Sem 4</button>
+        </div>
+        <div id="daysList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: HOY (FLASHCARDS 3D) ==================== -->
+    <section id="tab-today" class="tab-screen hidden animate-fade-up space-y-3">
+      <div class="glass rounded-2xl p-4 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <span id="studyDayBadge" class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-400">Día 1 • Semana 1</span>
+          <h2 id="studyDayTitle" class="text-lg font-extrabold truncate">Saludos y presentaciones</h2>
+        </div>
+        <button id="btnSelectDayModal" class="glass px-3 py-2 rounded-xl text-xs font-bold shrink-0 active:scale-95 transition">
+          Cambiar día
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between text-xs px-1">
+        <span id="fcCounter" class="opacity-75 font-semibold">Frase 1 de 4</span>
+        <button id="btnToggleFav" class="glass px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1 active:scale-95 transition">
+          <span>☆</span><span>Favorita</span>
+        </button>
+      </div>
+
+      <!-- 3D Flashcard -->
+      <div class="perspective w-full">
+        <div id="flashcard" class="preserve-3d relative w-full h-60 cursor-pointer">
+          <!-- Front -->
+          <div class="backface-hidden glass absolute inset-0 rounded-3xl p-6 flex flex-col items-center justify-center text-center border-cyan-500/30 shadow-xl">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 mb-3">Inglés</span>
+            <p id="fcEn" class="text-2xl font-extrabold leading-snug tracking-tight">Hi, I'm Andrés.</p>
+            <span id="fcPh" class="mt-3 px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-semibold border border-cyan-500/20">
+              Jai, aim Andrés
+            </span>
+            <p class="text-[11px] opacity-55 mt-4">Toca la tarjeta para ver la traducción</p>
+          </div>
+          <!-- Back -->
+          <div class="backface-hidden rotate-y-180 glass absolute inset-0 rounded-3xl p-6 flex flex-col items-center justify-center text-center border-emerald-500/35 shadow-xl">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 mb-3">Español</span>
+            <p id="fcEs" class="text-2xl font-extrabold text-emerald-400 leading-snug">Hola, soy Andrés.</p>
+            <p id="fcEnBack" class="text-sm font-semibold opacity-75 mt-3">Hi, I'm Andrés.</p>
+            <p class="text-[11px] opacity-55 mt-4">Toca para volver al inglés</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio Controls -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btnAudioNormal" class="py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm shadow-md active:scale-95 transition">
+          🔊 Escuchar (1.0x)
+        </button>
+        <button id="btnAudioSlow" class="glass py-3 rounded-2xl font-bold text-sm active:scale-95 transition">
+          🐢 Lento (0.7x)
+        </button>
+      </div>
+
+      <!-- SRS Buttons -->
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="btnSrsHard" class="py-3 rounded-2xl bg-rose-500/15 border border-rose-500/35 text-rose-400 font-bold text-sm active:scale-95 transition">
+          😓 Me cuesta (SRS)
+        </button>
+        <button id="btnSrsEasy" class="py-3 rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold text-sm active:scale-95 transition">
+          ✅ Ya la sé (+5 XP)
+        </button>
+      </div>
+
+      <!-- Card Navigation -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button id="btnPrevCard" class="glass flex-1 py-3 rounded-2xl text-sm font-bold active:scale-95 transition">← Anterior</button>
+        <div id="fcDots" class="text-xs tracking-widest opacity-70 px-2">● ○ ○ ○</div>
+        <button id="btnNextCard" class="glass flex-1 py-3 rounded-2xl text-sm font-bold active:scale-95 transition">Siguiente →</button>
+      </div>
+
+      <button id="btnCompleteDay" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition mt-2">
+        ✓ Marcar Día 1 como completado (+50 XP)
+      </button>
+    </section>
+
+    <!-- ==================== TAB 3: PRÁCTICA ==================== -->
+    <section id="tab-practice" class="tab-screen hidden animate-fade-up space-y-3">
+      <div class="glass rounded-2xl p-1.5 grid grid-cols-3 gap-1.5">
+        <button class="practice-mode-btn py-2.5 rounded-xl text-xs font-bold bg-gradient-to-r from-cyan-500 to-blue-600 text-white" data-pmode="quiz">🎯 Quiz</button>
+        <button class="practice-mode-btn py-2.5 rounded-xl text-xs font-bold opacity-75" data-pmode="builder">🧩 Armar</button>
+        <button class="practice-mode-btn py-2.5 rounded-xl text-xs font-bold opacity-75" data-pmode="mic">🎤 Voz</button>
+      </div>
+
+      <!-- Quiz -->
+      <div id="pmode-quiz" class="glass rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <span id="quizTag" class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-400">¿Cómo se dice?</span>
+          <button id="btnQuizListenToggle" class="glass px-2.5 py-1 rounded-full text-[11px] font-bold">🎧 Solo audio</button>
+        </div>
+        <h3 id="quizPrompt" class="text-xl font-extrabold leading-snug">Hola, soy Andrés.</h3>
+        <div id="quizAudioBtnWrap" class="hidden">
+          <button id="btnQuizPlayAudio" class="px-4 py-2.5 rounded-xl bg-cyan-500 text-white text-xs font-bold active:scale-95 transition">🔊 Reproducir frase</button>
+        </div>
+        <div id="quizOptions" class="space-y-2.5"></div>
+        <div id="quizFeedback"></div>
+        <button id="btnQuizNext" class="hidden w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold text-sm">Siguiente pregunta →</button>
+      </div>
+
+      <!-- Sentence Builder -->
+      <div id="pmode-builder" class="hidden glass rounded-3xl p-5 space-y-3">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-violet-400">Constructor de frases</span>
+        <h3 id="builderPrompt" class="text-lg font-extrabold">Hola, soy Andrés.</h3>
+        <p class="text-xs opacity-70">Toca las palabras en el orden correcto:</p>
+        <div id="builderAnswer" class="min-h-[56px] p-3 rounded-2xl border border-dashed border-cyan-500/40 bg-slate-900/20 flex flex-wrap gap-2 items-center"></div>
+        <div id="builderBank" class="min-h-[56px] p-3 rounded-2xl glass flex flex-wrap gap-2 items-center"></div>
+        <div class="flex gap-2">
+          <button id="btnBuilderClear" class="glass flex-1 py-3 rounded-2xl text-xs font-bold">Limpiar</button>
+          <button id="btnBuilderCheck" class="flex-[2] py-3 rounded-2xl bg-gradient-to-r from-violet-500 to-blue-600 text-white text-xs font-bold">Comprobar</button>
+        </div>
+        <div id="builderFeedback"></div>
+        <button id="btnBuilderNext" class="hidden w-full py-3 rounded-2xl bg-emerald-500 text-white text-sm font-bold">Siguiente frase →</button>
+      </div>
+
+      <!-- Mic Pronunciation -->
+      <div id="pmode-mic" class="hidden glass rounded-3xl p-5 space-y-4 text-center">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Práctica con micrófono</span>
+        <div>
+          <p id="micTargetEn" class="text-xl font-extrabold">Hi, I'm Andrés.</p>
+          <p id="micTargetPh" class="text-xs text-cyan-400 mt-1 font-semibold">Jai, aim Andrés</p>
+          <p id="micTargetEs" class="text-xs opacity-70 mt-1">Hola, soy Andrés.</p>
+        </div>
+        <button id="btnMicHear" class="glass px-4 py-2 rounded-full text-xs font-bold">🔊 Escuchar modelo</button>
+
+        <div class="py-2 flex flex-col items-center gap-3">
+          <button id="btnMicRecord" class="w-20 h-20 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-white text-3xl flex items-center justify-center shadow-lg shadow-rose-500/30 active:scale-95 transition">
+            🎤
+          </button>
+          <p id="micStatus" class="text-xs font-semibold opacity-75">Toca el micrófono y lee la frase en inglés</p>
+        </div>
+
+        <div id="micResult" class="hidden p-3.5 rounded-2xl glass text-left text-xs space-y-1"></div>
+        <button id="btnMicNext" class="w-full py-3 rounded-2xl glass text-xs font-bold">Cambiar frase →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: REPASO SRS ==================== -->
+    <section id="tab-srs" class="tab-screen hidden animate-fade-up space-y-3">
+      <div class="glass rounded-3xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-400">Repetición Espaciada</span>
+        <h2 class="text-xl font-extrabold mt-0.5">Cola Inteligente (SRS)</h2>
+        <p class="text-xs opacity-75 mt-1">Aquí se guardan las frases que marcaste como "Me cuesta" y tus favoritas.</p>
+        <div class="flex gap-2 mt-4">
+          <button id="btnSrsFilterHard" class="flex-1 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30">Difíciles (<span id="srsHardCount">0</span>)</button>
+          <button id="btnSrsFilterFav" class="flex-1 py-2 rounded-xl text-xs font-bold glass">Favoritas (<span id="srsFavCount">0</span>)</button>
+        </div>
+        <button id="btnSrsQuizStart" class="mt-3 w-full py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-xs font-bold shadow-md">
+          🎯 Hacer quiz de repaso
+        </button>
+      </div>
+      <div id="srsList" class="space-y-2.5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: PROGRESO ==================== -->
+    <section id="tab-progress" class="tab-screen hidden animate-fade-up space-y-3">
+      <div class="glass rounded-3xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-cyan-400">Estadísticas</span>
+        <h2 class="text-xl font-extrabold mt-0.5 mb-4">Tu Progreso</h2>
+
+        <div class="grid grid-cols-3 gap-2.5 mb-4">
+          <div class="glass rounded-2xl p-3 text-center">
+            <div id="statStreak" class="text-xl font-extrabold text-amber-400">1</div>
+            <div class="text-[10px] opacity-70 font-semibold mt-0.5">Racha (días)</div>
+          </div>
+          <div class="glass rounded-2xl p-3 text-center">
+            <div id="statXP" class="text-xl font-extrabold text-cyan-400">0</div>
+            <div class="text-[10px] opacity-70 font-semibold mt-0.5">Puntos XP</div>
+          </div>
+          <div class="glass rounded-2xl p-3 text-center">
+            <div id="statDays" class="text-xl font-extrabold text-emerald-400">0/30</div>
+            <div class="text-[10px] opacity-70 font-semibold mt-0.5">Días A1</div>
+          </div>
+        </div>
+
+        <button id="btnShareWA" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-green-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 active:scale-95 transition mb-2.5">
+          📤 Compartir avance por WhatsApp
+        </button>
+        <button id="btnResetAll" class="w-full py-3 rounded-2xl glass text-xs font-bold text-rose-400 active:scale-95 transition">
+          🗑️ Reiniciar progreso
+        </button>
+      </div>
+
+      <div class="glass rounded-3xl p-5">
+        <span class="text-[11px] font-extrabold uppercase tracking-wider text-violet-400">Modo offline</span>
+        <p class="text-xs opacity-75 mt-1 leading-relaxed">
+          Todo tu avance (días completados, racha, XP, favoritas y cola SRS) se guarda automáticamente en el navegador de tu teléfono usando <strong>localStorage</strong>. No necesitas internet para estudiar.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="glass fixed bottom-0 left-0 right-0 z-40 h-20 border-t grid grid-cols-5 pb-2">
+    <button class="nav-btn flex flex-col items-center justify-center gap-1 text-cyan-400" data-tab="home">
+      <span class="text-xl leading-none">🗺️</span>
+      <span class="text-[10px] font-bold">Mapa</span>
+    </button>
+    <button class="nav-btn flex flex-col items-center justify-center gap-1 opacity-60" data-tab="today">
+      <span class="text-xl leading-none">🗂️</span>
+      <span class="text-[10px] font-bold">Hoy</span>
+    </button>
+    <button class="nav-btn flex flex-col items-center justify-center gap-1 opacity-60" data-tab="practice">
+      <span class="text-xl leading-none">🎮</span>
+      <span class="text-[10px] font-bold">Práctica</span>
+    </button>
+    <button class="nav-btn flex flex-col items-center justify-center gap-1 opacity-60" data-tab="srs">
+      <span class="text-xl leading-none">🧠</span>
+      <span class="text-[10px] font-bold">Repaso</span>
+    </button>
+    <button class="nav-btn flex flex-col items-center justify-center gap-1 opacity-60" data-tab="progress">
+      <span class="text-xl leading-none">📊</span>
+      <span class="text-[10px] font-bold">Progreso</span>
+    </button>
+  </nav>
+
+  <!-- CONFIRM MODAL (Reemplazo de confirm/alert) -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass rounded-3xl p-5 w-full max-w-xs text-center space-y-4 border-rose-500/30">
+      <p class="text-base font-extrabold">¿Reiniciar todo el progreso?</p>
+      <p class="text-xs opacity-75">Se borrarán tu racha, XP, días completados, favoritos y cola SRS.</p>
+      <div class="flex gap-2">
+        <button id="btnCancelReset" class="glass flex-1 py-2.5 rounded-xl text-xs font-bold">Cancelar</button>
+        <button id="btnConfirmReset" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-xs font-bold">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 glass px-4 py-2.5 rounded-full text-xs font-bold border-cyan-400/50 shadow-xl transition-all duration-200 whitespace-nowrap">
+    Listo
+  </div>
+
+  <script>
+    /* ======================================================
+       CURRÍCULO COMPLETO NIVEL A1 (30 DÍAS • SEMANAS 1 A 4)
+       ====================================================== */
+    const CURRICULUM = [
+      // SEMANA 1
+      { day: 1, week: 1, title: "Saludos y presentaciones", phrases: [
+        { id: "d1p1", en: "Hi, I'm Andrés.", ph: "Jai, aim Andrés", es: "Hola, soy Andrés." },
+        { id: "d1p2", en: "Nice to meet you.", ph: "Nais tu mit yu", es: "Mucho gusto." },
+        { id: "d1p3", en: "How are you?", ph: "Jau ar yu?", es: "¿Cómo estás?" },
+        { id: "d1p4", en: "I'm good, thanks.", ph: "Aim gud, zanks", es: "Estoy bien, gracias." }
+      ]},
+      { day: 2, week: 1, title: "Origen y residencia", phrases: [
+        { id: "d2p1", en: "Where are you from?", ph: "Uer ar yu from?", es: "¿De dónde eres?" },
+        { id: "d2p2", en: "I'm from Venezuela.", ph: "Aim from Venezuela", es: "Soy de Venezuela." },
+        { id: "d2p3", en: "I live in Ciudad Bolívar.", ph: "Ai liv in Ciudad Bolívar", es: "Vivo en Ciudad Bolívar." },
+        { id: "d2p4", en: "And you?", ph: "And yu?", es: "¿Y tú?" }
+      ]},
+      { day: 3, week: 1, title: "Trabajo y día a día", phrases: [
+        { id: "d3p1", en: "What do you do?", ph: "Uat du yu du?", es: "¿A qué te dedicas?" },
+        { id: "d3p2", en: "I'm an inspector.", ph: "Aim an ins-pek-tor", es: "Soy inspector." },
+        { id: "d3p3", en: "I'm busy today.", ph: "Aim bi-si tu-dei", es: "Hoy estoy ocupado." },
+        { id: "d3p4", en: "See you tomorrow.", ph: "Si yu tu-mo-rou", es: "Nos vemos mañana." }
+      ]},
+      { day: 4, week: 1, title: "Supervivencia", phrases: [
+        { id: "d4p1", en: "Sorry, I don't understand.", ph: "So-ri, ai dont an-der-stand", es: "Disculpa, no entiendo." },
+        { id: "d4p2", en: "Can you repeat that?", ph: "Can yu ri-pit dat?", es: "¿Puedes repetir eso?" },
+        { id: "d4p3", en: "Slower, please.", ph: "Slou-er, plis", es: "Más lento, por favor." },
+        { id: "d4p4", en: "How do you say this in English?", ph: "Jau du yu sei dis in in-glish?", es: "¿Cómo se dice esto en inglés?" }
+      ]},
+      { day: 5, week: 1, title: "Cortesía", phrases: [
+        { id: "d5p1", en: "Excuse me.", ph: "Eks-kius mi", es: "Disculpa / Con permiso." },
+        { id: "d5p2", en: "I need help.", ph: "Ai nid jelp", es: "Necesito ayuda." },
+        { id: "d5p3", en: "Thank you very much.", ph: "Zank yu ve-ri mach", es: "Muchas gracias." },
+        { id: "d5p4", en: "You're welcome.", ph: "Yor uel-cam", es: "De nada." }
+      ]},
+      { day: 6, week: 1, title: "Preguntas útiles", phrases: [
+        { id: "d6p1", en: "What is this?", ph: "Uat is dis?", es: "¿Qué es esto?" },
+        { id: "d6p2", en: "Where is the bathroom?", ph: "Uer is de baz-rum?", es: "¿Dónde está el baño?" },
+        { id: "d6p3", en: "How much is it?", ph: "Jau mach is it?", es: "¿Cuánto cuesta?" },
+        { id: "d6p4", en: "I'll take it.", ph: "Ail teik it", es: "Me lo llevo." }
+      ]},
+      { day: 7, week: 1, title: "Repaso de la Semana 1", phrases: [
+        { id: "d7p1", en: "Hi, I'm Andrés from Venezuela.", ph: "Jai, aim Andrés from Venezuela", es: "Hola, soy Andrés de Venezuela." },
+        { id: "d7p2", en: "I live in Ciudad Bolívar.", ph: "Ai liv in Ciudad Bolívar", es: "Vivo en Ciudad Bolívar." },
+        { id: "d7p3", en: "I'm an inspector.", ph: "Aim an ins-pek-tor", es: "Soy inspector." },
+        { id: "d7p4", en: "Nice to meet you!", ph: "Nais tu mit yu!", es: "¡Mucho gusto!" }
+      ]},
+
+      // SEMANA 2
+      { day: 8, week: 2, title: "Números clave", phrases: [
+        { id: "d8p1", en: "One, two, three, four, five.", ph: "Uan, tu, zri, for, faiv", es: "Uno, dos, tres, cuatro, cinco." },
+        { id: "d8p2", en: "Six, seven, eight, nine, ten.", ph: "Siks, se-ven, eit, nain, ten", es: "Seis, siete, ocho, nueve, diez." },
+        { id: "d8p3", en: "Twenty, fifty, one hundred.", ph: "Tuen-ti, fif-ti, uan jan-dred", es: "Veinte, cincuenta, cien." },
+        { id: "d8p4", en: "My phone number is...", ph: "Mai foun nam-ber is...", es: "Mi número de teléfono es..." }
+      ]},
+      { day: 9, week: 2, title: "La hora y el tiempo", phrases: [
+        { id: "d9p1", en: "What time is it?", ph: "Uat taim is it?", es: "¿Qué hora es?" },
+        { id: "d9p2", en: "It's seven o'clock.", ph: "Its se-ven o-klok", es: "Son las siete en punto." },
+        { id: "d9p3", en: "In the morning.", ph: "In de mor-ning", es: "En la mañana." },
+        { id: "d9p4", en: "Right now.", ph: "Rait nau", es: "Ahora mismo." }
+      ]},
+      { day: 10, week: 2, title: "Verbos de acción diaria", phrases: [
+        { id: "d10p1", en: "I go to work.", ph: "Ai gou tu uerk", es: "Voy al trabajo." },
+        { id: "d10p2", en: "I ride my motorcycle.", ph: "Ai raid mai mou-tor-sai-kl", es: "Voy en mi moto." },
+        { id: "d10p3", en: "I need to eat.", ph: "Ai nid tu it", es: "Necesito comer." },
+        { id: "d10p4", en: "I'm going home.", ph: "Aim gou-ing joum", es: "Voy para casa." }
+      ]},
+      { day: 11, week: 2, title: "Comida y bebidas", phrases: [
+        { id: "d11p1", en: "I'm hungry.", ph: "Aim jan-gri", es: "Tengo hambre." },
+        { id: "d11p2", en: "Water, please.", ph: "Uo-ter, plis", es: "Agua, por favor." },
+        { id: "d11p3", en: "How much for this?", ph: "Jau mach for dis?", es: "¿Cuánto por esto?" },
+        { id: "d11p4", en: "It's very good.", ph: "Its ve-ri gud", es: "Está muy bueno." }
+      ]},
+      { day: 12, week: 2, title: "Direcciones y ubicación", phrases: [
+        { id: "d12p1", en: "Turn left.", ph: "Tern left", es: "Gira a la izquierda." },
+        { id: "d12p2", en: "Turn right.", ph: "Tern rait", es: "Gira a la derecha." },
+        { id: "d12p3", en: "Go straight.", ph: "Gou streit", es: "Sigue derecho." },
+        { id: "d12p4", en: "It's near.", ph: "Its nir", es: "Está cerca." }
+      ]},
+      { day: 13, week: 2, title: "Días y frecuencia", phrases: [
+        { id: "d13p1", en: "Today is a good day.", ph: "Tu-dei is a gud dei", es: "Hoy es un buen día." },
+        { id: "d13p2", en: "Every day.", ph: "Ev-ri dei", es: "Todos los días." },
+        { id: "d13p3", en: "See you later.", ph: "Si yu lei-ter", es: "Te veo luego." },
+        { id: "d13p4", en: "Have a good day.", ph: "Jav a gud dei", es: "Que tengas un buen día." }
+      ]},
+      { day: 14, week: 2, title: "Repaso de la Semana 2", phrases: [
+        { id: "d14p1", en: "Every day I go to work.", ph: "Ev-ri dei ai gou tu uerk", es: "Todos los días voy al trabajo." },
+        { id: "d14p2", en: "I ride my motorcycle.", ph: "Ai raid mai mou-tor-sai-kl", es: "Voy en mi moto." },
+        { id: "d14p3", en: "It's seven o'clock in the morning.", ph: "Its se-ven o-klok in de mor-ning", es: "Son las siete de la mañana." },
+        { id: "d14p4", en: "Have a good day!", ph: "Jav a gud dei!", es: "¡Que tengas un buen día!" }
+      ]},
+
+      // SEMANA 3
+      { day: 15, week: 3, title: "Familia y amigos", phrases: [
+        { id: "d15p1", en: "This is my family.", ph: "Dis is mai fa-mi-li", es: "Esta es mi familia." },
+        { id: "d15p2", en: "He is my brother.", ph: "Ji is mai bra-der", es: "Él es mi hermano." },
+        { id: "d15p3", en: "She is my friend.", ph: "Shi is mai frend", es: "Ella es mi amiga." },
+        { id: "d15p4", en: "I love my family.", ph: "Ai lav mai fa-mi-li", es: "Amo a mi familia." }
+      ]},
+      { day: 16, week: 3, title: "El clima", phrases: [
+        { id: "d16p1", en: "It's very hot today.", ph: "Its ve-ri jot tu-dei", es: "Hace mucho calor hoy." },
+        { id: "d16p2", en: "It's raining now.", ph: "Its rei-ning nau", es: "Está lloviendo ahora." },
+        { id: "d16p3", en: "It's a sunny day.", ph: "Its a sa-ni dei", es: "Es un día soleado." },
+        { id: "d16p4", en: "It's cold at night.", ph: "Its kould at nait", es: "Hace frío en la noche." }
+      ]},
+      { day: 17, week: 3, title: "Compras y precios", phrases: [
+        { id: "d17p1", en: "Do you have this?", ph: "Du yu jav dis?", es: "¿Tienes esto?" },
+        { id: "d17p2", en: "It's too expensive.", ph: "Its tu eks-pen-siv", es: "Es demasiado caro." },
+        { id: "d17p3", en: "That's a good price.", ph: "Dats a gud prais", es: "Ese es un buen precio." },
+        { id: "d17p4", en: "Can I pay cash?", ph: "Can ai pei kash?", es: "¿Puedo pagar en efectivo?" }
+      ]},
+      { day: 18, week: 3, title: "Ropa y colores", phrases: [
+        { id: "d18p1", en: "I like the black shirt.", ph: "Ai laik de blak shert", es: "Me gusta la camisa negra." },
+        { id: "d18p2", en: "I need new shoes.", ph: "Ai nid niu shus", es: "Necesito zapatos nuevos." },
+        { id: "d18p3", en: "It's blue and white.", ph: "Its blu and uait", es: "Es azul y blanco." },
+        { id: "d18p4", en: "What size is this?", ph: "Uat sais is dis?", es: "¿Qué talla es esto?" }
+      ]},
+      { day: 19, week: 3, title: "En la casa", phrases: [
+        { id: "d19p1", en: "I'm in the kitchen.", ph: "Aim in de ki-chen", es: "Estoy en la cocina." },
+        { id: "d19p2", en: "Close the door, please.", ph: "Klous de dor, plis", es: "Cierra la puerta, por favor." },
+        { id: "d19p3", en: "Turn on the light.", ph: "Tern on de lait", es: "Enciende la luz." },
+        { id: "d19p4", en: "Where are my keys?", ph: "Uer ar mai kis?", es: "¿Dónde están mis llaves?" }
+      ]},
+      { day: 20, week: 3, title: "Emociones y estados", phrases: [
+        { id: "d20p1", en: "I'm very tired.", ph: "Aim ve-ri tai-erd", es: "Estoy muy cansado." },
+        { id: "d20p2", en: "I'm happy today.", ph: "Aim ja-pi tu-dei", es: "Estoy feliz hoy." },
+        { id: "d20p3", en: "Don't worry.", ph: "Dont uo-ri", es: "No te preocupes." },
+        { id: "d20p4", en: "Everything is okay.", ph: "Ev-ri-zing is o-kei", es: "Todo está bien." }
+      ]},
+      { day: 21, week: 3, title: "Repaso de la Semana 3", phrases: [
+        { id: "d21p1", en: "It's very hot today.", ph: "Its ve-ri jot tu-dei", es: "Hace mucho calor hoy." },
+        { id: "d21p2", en: "Where are my keys?", ph: "Uer ar mai kis?", es: "¿Dónde están mis llaves?" },
+        { id: "d21p3", en: "I'm very tired.", ph: "Aim ve-ri tai-erd", es: "Estoy muy cansado." },
+        { id: "d21p4", en: "Don't worry, everything is okay.", ph: "Dont uo-ri, ev-ri-zing is o-kei", es: "No te preocupes, todo está bien." }
+      ]},
+
+      // SEMANA 4
+      { day: 22, week: 4, title: "Pasado básico (was/were/went)", phrases: [
+        { id: "d22p1", en: "I was at home yesterday.", ph: "Ai uos at joum yes-ter-dei", es: "Ayer estuve en casa." },
+        { id: "d22p2", en: "They were very busy.", ph: "Dei uer ve-ri bi-si", es: "Ellos estaban muy ocupados." },
+        { id: "d22p3", en: "I went to work early.", ph: "Ai uent tu uerk er-li", es: "Fui al trabajo temprano." },
+        { id: "d22p4", en: "It was a great day.", ph: "It uos a greit dei", es: "Fue un gran día." }
+      ]},
+      { day: 23, week: 4, title: "Futuro con going to", phrases: [
+        { id: "d23p1", en: "I'm going to study English.", ph: "Aim gou-ing tu sta-di in-glish", es: "Voy a estudiar inglés." },
+        { id: "d23p2", en: "I'm going to rest.", ph: "Aim gou-ing tu rest", es: "Voy a descansar." },
+        { id: "d23p3", en: "Are you going to go?", ph: "Ar yu gou-ing tu gou?", es: "¿Vas a ir?" },
+        { id: "d23p4", en: "It's going to rain.", ph: "Its gou-ing tu rein", es: "Va a llover." }
+      ]},
+      { day: 24, week: 4, title: "Planes del fin de semana", phrases: [
+        { id: "d24p1", en: "Any plans for the weekend?", ph: "E-ni plans for de uik-end?", es: "¿Algún plan para el fin de semana?" },
+        { id: "d24p2", en: "I'm going to visit my family.", ph: "Aim gou-ing tu vi-sit mai fa-mi-li", es: "Voy a visitar a mi familia." },
+        { id: "d24p3", en: "Let's watch a movie.", ph: "Lets uach a mu-vi", es: "Veamos una película." },
+        { id: "d24p4", en: "Have a great weekend!", ph: "Jav a greit uik-end!", es: "¡Que tengas un excelente fin de semana!" }
+      ]},
+      { day: 25, week: 4, title: "Teléfono y mensajes", phrases: [
+        { id: "d25p1", en: "Call me later.", ph: "Kol mi lei-ter", es: "Llámame más tarde." },
+        { id: "d25p2", en: "Send me a message.", ph: "Send mi a me-sich", es: "Mándame un mensaje." },
+        { id: "d25p3", en: "I'm on my way.", ph: "Aim on mai uei", es: "Voy en camino." },
+        { id: "d25p4", en: "My battery is low.", ph: "Mai ba-te-ri is lou", es: "Mi batería está baja." }
+      ]},
+      { day: 26, week: 4, title: "Salud básica", phrases: [
+        { id: "d26p1", en: "I don't feel well.", ph: "Ai dont fil uel", es: "No me siento bien." },
+        { id: "d26p2", en: "I have a headache.", ph: "Ai jav a jed-eik", es: "Tengo dolor de cabeza." },
+        { id: "d26p3", en: "I need to drink water.", ph: "Ai nid tu drink uo-ter", es: "Necesito tomar agua." },
+        { id: "d26p4", en: "Get well soon.", ph: "Get uel sun", es: "Mejórate pronto." }
+      ]},
+      { day: 27, week: 4, title: "Rutina de trabajo", phrases: [
+        { id: "d27p1", en: "I start work at seven.", ph: "Ai start uerk at se-ven", es: "Empiezo a trabajar a las siete." },
+        { id: "d27p2", en: "I check everything.", ph: "Ai chek ev-ri-zing", es: "Reviso todo." },
+        { id: "d27p3", en: "I finish at five.", ph: "Ai fi-nish at faiv", es: "Termino a las cinco." },
+        { id: "d27p4", en: "Good job today.", ph: "Gud yob tu-dei", es: "Buen trabajo hoy." }
+      ]},
+      { day: 28, week: 4, title: "Conectores sencillos", phrases: [
+        { id: "d28p1", en: "I like coffee and water.", ph: "Ai laik ko-fi and uo-ter", es: "Me gusta el café y el agua." },
+        { id: "d28p2", en: "I'm tired, but I'm ready.", ph: "Aim tai-erd, bat aim re-di", es: "Estoy cansado, pero estoy listo." },
+        { id: "d28p3", en: "I study because I want to learn.", ph: "Ai sta-di bi-kos ai uont tu lern", es: "Estudio porque quiero aprender." },
+        { id: "d28p4", en: "It's late, so let's go.", ph: "Its leit, sou lets gou", es: "Es tarde, así que vámonos." }
+      ]},
+      { day: 29, week: 4, title: "Mini-conversación real", phrases: [
+        { id: "d29p1", en: "Hey, how was your day?", ph: "Jei, jau uos yor dei?", es: "Oye, ¿qué tal estuvo tu día?" },
+        { id: "d29p2", en: "Pretty good, just busy.", ph: "Pri-ti gud, yast bi-si", es: "Bastante bien, solo ocupado." },
+        { id: "d29p3", en: "That sounds good.", ph: "Dat saunds gud", es: "Eso suena bien." },
+        { id: "d29p4", en: "Talk to you soon.", ph: "Tok tu yu sun", es: "Hablamos pronto." }
+      ]},
+      { day: 30, week: 4, title: "Evaluación y repaso final A1", phrases: [
+        { id: "d30p1", en: "Hi, I'm Andrés from Venezuela.", ph: "Jai, aim Andrés from Venezuela", es: "Hola, soy Andrés de Venezuela." },
+        { id: "d30p2", en: "I'm an inspector and I ride my motorcycle.", ph: "Aim an ins-pek-tor and ai raid mai mou-tor-sai-kl", es: "Soy inspector y voy en mi moto." },
+        { id: "d30p3", en: "I'm going to study every day.", ph: "Aim gou-ing tu sta-di ev-ri dei", es: "Voy a estudiar todos los días." },
+        { id: "d30p4", en: "I finished level A1!", ph: "Ai fi-nisht le-vel ei-uan!", es: "¡Terminé el nivel A1!" }
+      ]}
+    ];
+
+    const ROADMAP = [
+      { code: "A1", name: "Supervivencia y Día a Día", active: true, total: 30 },
+      { code: "A2", name: "Rutina y Conversación Simple", active: false },
+      { code: "B1", name: "Independencia", active: false },
+      { code: "B2", name: "Fluidez", active: false },
+      { code: "C1", name: "Avanzado y Técnico", active: false }
+    ];
+
+    /* ======================================================
+       ESTADO Y PERSISTENCIA EN LOCALSTORAGE
+       ====================================================== */
+    const STORAGE_KEY = "englishlab_diario_c1_v1";
+    const defaultState = {
+      completedDays: [],
+      xp: 0,
+      streak: 1,
+      lastDate: null,
+      favorites: [],
+      srsHard: [],
+      theme: "dark"
+    };
+
+    let state = loadState();
+    let activeWeek = 1;
+    let currentDay = 1;
+    let cardIdx = 0;
+    let practiceMode = "quiz";
+    let quizListenOnly = false;
+    let quizSrsPool = false;
+    let currentQuizTarget = null;
+    let builderTarget = null;
+    let builderPicked = [];
+    let micTarget = null;
+    let srsTab = "hard";
+    let recognition = null;
+    let isRecording = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+
+    function allPhrases() {
+      return CURRICULUM.flatMap(d => d.phrases.map(p => ({ ...p, day: d.day })));
+    }
+
+    function getDay(num) {
+      return CURRICULUM.find(d => d.day === num) || CURRICULUM[0];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-4");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-4");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+
+    function addXP(points) {
+      state.xp += points;
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak = state.lastDate === yesterday ? state.streak + 1 : (state.lastDate ? 1 : state.streak);
+        state.lastDate = today;
+      }
+      saveState();
+      updateCounters();
+    }
+
+    function speak(text, rate = 1.0) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Audio no disponible en este navegador");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* ======================================================
+       UI UPDATES
+       ====================================================== */
+    function applyTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById("themeToggle");
+      if (state.theme === "light") {
+        html.classList.add("light");
+        html.classList.remove("dark");
+        btn.textContent = "☀️";
+      } else {
+        html.classList.remove("light");
+        html.classList.add("dark");
+        btn.textContent = "🌙";
+      }
+    }
+
+    function updateCounters() {
+      document.getElementById("topStreak").textContent = state.streak;
+      document.getElementById("topXP").textContent = state.xp;
+      document.getElementById("statStreak").textContent = state.streak;
+      document.getElementById("statXP").textContent = state.xp;
+      document.getElementById("statDays").textContent = `${state.completedDays.length}/30`;
+
+      const pct = Math.round((state.completedDays.length / 30) * 100);
+      document.getElementById("homeA1Pct").textContent = `${pct}%`;
+      document.getElementById("homeA1Bar").style.width = `${pct}%`;
+
+      const nextDay = CURRICULUM.find(d => !state.completedDays.includes(d.day))?.day || 30;
+      const btn = document.getElementById("btnGoToday");
+      btn.textContent = state.completedDays.length === 30 ? "🏆 Repasar Día 30" : `▶️ Ir al Día ${nextDay}`;
+      btn.dataset.day = nextDay;
+
+      document.getElementById("srsHardCount").textContent = state.srsHard.length;
+      document.getElementById("srsFavCount").textContent = state.favorites.length;
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-screen").forEach(s => s.classList.add("hidden"));
+      document.getElementById(`tab-${tab}`).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.classList.toggle("text-cyan-400", active);
+        b.classList.toggle("opacity-60", !active);
+      });
+      if (tab === "home") { renderRoadmap(); renderDaysList(); }
+      if (tab === "today") renderFlashcard();
+      if (tab === "practice") loadPracticeMode(practiceMode);
+      if (tab === "srs") renderSRSList();
+      if (tab === "progress") updateCounters();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /* ======================================================
+       MAPA & DÍAS
+       ====================================================== */
+    function renderRoadmap() {
+      const box = document.getElementById("roadmapContainer");
+      box.innerHTML = ROADMAP.map(lvl => {
+        if (lvl.active) {
+          return `
+            <div class="glass rounded-2xl p-3.5 flex items-center justify-between border-cyan-500/40">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 text-white font-extrabold text-sm flex items-center justify-center shadow-md">
+                  ${lvl.code}
+                </div>
+                <div>
+                  <p class="text-sm font-extrabold">${lvl.name}</p>
+                  <p class="text-[11px] text-emerald-400 font-semibold">Activo • ${state.completedDays.length}/${lvl.total} días</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-400">En curso</span>
+            </div>
+          `;
+        }
+        return `
+          <div class="glass rounded-2xl p-3.5 flex items-center justify-between opacity-55">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-slate-700/50 font-extrabold text-sm flex items-center justify-center">
+                ${lvl.code}
+              </div>
+              <div>
+                <p class="text-sm font-bold">${lvl.name}</p>
+                <p class="text-[11px] opacity-75">Próximamente</p>
+              </div>
+            </div>
+            <span class="text-sm">🔒</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDaysList() {
+      const box = document.getElementById("daysList");
+      const days = CURRICULUM.filter(d => d.week === activeWeek);
+      box.innerHTML = days.map(d => {
+        const done = state.completedDays.includes(d.day);
+        return `
+          <button onclick="openDay(${d.day})" class="glass w-full rounded-2xl p-3.5 flex items-center gap-3 text-left active:scale-[0.98] transition ${done ? "border-emerald-500/40" : ""}">
+            <div class="w-10 h-10 rounded-xl shrink-0 flex items-center justify-center font-extrabold text-sm ${done ? "bg-emerald-500/20 text-emerald-400 border border-emerald-500/40" : "bg-cyan-500/15 text-cyan-400"}">
+              ${done ? "✓" : d.day}
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-bold truncate">Día ${d.day}: ${d.title}</p>
+              <p class="text-[11px] opacity-65">${d.phrases.length} frases • ${done ? "Completado" : "Pendiente"}</p>
+            </div>
+            <span class="opacity-50 text-lg">›</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function openDay(dayNum) {
+      currentDay = dayNum;
+      cardIdx = 0;
+      switchTab("today");
+    }
+
+    /* ======================================================
+       FLASHCARDS 3D
+       ====================================================== */
+    function renderFlashcard() {
+      const d = getDay(currentDay);
+      const p = d.phrases[cardIdx];
+      document.getElementById("studyDayBadge").textContent = `Día ${d.day} • Semana ${d.week}`;
+      document.getElementById("studyDayTitle").textContent = d.title;
+      document.getElementById("fcCounter").textContent = `Frase ${cardIdx + 1} de ${d.phrases.length}`;
+      document.getElementById("fcDots").textContent = d.phrases.map((_, i) => i === cardIdx ? "●" : "○").join(" ");
+
+      document.getElementById("flashcard").classList.remove("rotate-y-180");
+      document.getElementById("fcEn").textContent = p.en;
+      document.getElementById("fcPh").textContent = p.ph;
+      document.getElementById("fcEs").textContent = p.es;
+      document.getElementById("fcEnBack").textContent = p.en;
+
+      const isFav = state.favorites.includes(p.id);
+      const favBtn = document.getElementById("btnToggleFav");
+      favBtn.innerHTML = isFav ? `<span class="text-amber-400">★</span><span>Guardada</span>` : `<span>☆</span><span>Favorita</span>`;
+
+      const done = state.completedDays.includes(currentDay);
+      const compBtn = document.getElementById("btnCompleteDay");
+      compBtn.textContent = done ? `✓ Día ${currentDay} completado` : `✓ Marcar Día ${currentDay} como completado (+50 XP)`;
+      compBtn.className = done
+        ? "w-full py-3.5 rounded-2xl glass font-bold text-sm text-emerald-400 mt-2"
+        : "w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 active:scale-[0.98] transition mt-2";
+    }
+
+    /* ======================================================
+       PRÁCTICA: QUIZ, BUILDER, MIC
+       ====================================================== */
+    function loadPracticeMode(mode) {
+      practiceMode = mode;
+      document.querySelectorAll(".practice-mode-btn").forEach(b => {
+        const active = b.dataset.pmode === mode;
+        b.classList.toggle("bg-gradient-to-r", active);
+        b.classList.toggle("from-cyan-500", active);
+        b.classList.toggle("to-blue-600", active);
+        b.classList.toggle("text-white", active);
+        b.classList.toggle("opacity-75", !active);
+      });
+      document.getElementById("pmode-quiz").classList.toggle("hidden", mode !== "quiz");
+      document.getElementById("pmode-builder").classList.toggle("hidden", mode !== "builder");
+      document.getElementById("pmode-mic").classList.toggle("hidden", mode !== "mic");
+
+      if (mode === "quiz") loadQuizQuestion();
+      if (mode === "builder") loadBuilderQuestion();
+      if (mode === "mic") loadMicPhrase();
+    }
+
+    function loadQuizQuestion() {
+      let pool = getDay(currentDay).phrases;
+      if (quizSrsPool) {
+        const ids = new Set([...state.srsHard, ...state.favorites]);
+        const filtered = allPhrases().filter(p => ids.has(p.id));
+        if (filtered.length) pool = filtered;
+        quizSrsPool = false;
+      }
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      currentQuizTarget = target;
+
+      const distractors = allPhrases().filter(p => p.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      document.getElementById("quizFeedback").innerHTML = "";
+      document.getElementById("btnQuizNext").classList.add("hidden");
+
+      if (quizListenOnly) {
+        document.getElementById("quizTag").textContent = "🎧 Solo audio";
+        document.getElementById("quizPrompt").textContent = "Escucha y elige el significado:";
+        document.getElementById("quizAudioBtnWrap").classList.remove("hidden");
+        speak(target.en, 0.9);
+      } else {
+        document.getElementById("quizTag").textContent = "¿Cómo se dice en inglés?";
+        document.getElementById("quizPrompt").textContent = target.es;
+        document.getElementById("quizAudioBtnWrap").classList.add("hidden");
+      }
+
+      const optsEl = document.getElementById("quizOptions");
+      optsEl.innerHTML = options.map(opt => `
+        <button data-id="${opt.id}" class="quiz-opt glass w-full text-left p-3.5 rounded-2xl text-sm font-semibold active:scale-[0.98] transition">
+          ${quizListenOnly ? opt.es : opt.en}
+        </button>
+      `).join("");
+
+      optsEl.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          optsEl.querySelectorAll(".quiz-opt").forEach(b => b.disabled = true);
+          const ok = btn.dataset.id === target.id;
+          const fb = document.getElementById("quizFeedback");
+          if (ok) {
+            btn.classList.add("border-emerald-400", "bg-emerald-500/20", "text-emerald-300");
+            addXP(10);
+            fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-bold text-center">¡Correcto! +10 XP 🎉</div>`;
+          } else {
+            btn.classList.add("border-rose-400", "bg-rose-500/20", "text-rose-300");
+            optsEl.querySelectorAll(".quiz-opt").forEach(b => {
+              if (b.dataset.id === target.id) b.classList.add("border-emerald-400", "bg-emerald-500/20");
+            });
+            fb.innerHTML = `<div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-400 text-xs font-bold text-center">Correcta: ${target.en}</div>`;
+          }
+          speak(target.en, 1.0);
+          document.getElementById("btnQuizNext").classList.remove("hidden");
+        });
+      });
+    }
+
+    function loadBuilderQuestion() {
+      const pool = getDay(currentDay).phrases;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const words = target.en.replace(/[.,!?]/g, "").split(" ").filter(Boolean);
+      builderTarget = {
+        ...target,
+        words,
+        bank: [...words].sort(() => Math.random() - 0.5).map((t, i) => ({ id: i, text: t, used: false }))
+      };
+      builderPicked = [];
+      document.getElementById("builderPrompt").textContent = target.es;
+      document.getElementById("builderFeedback").innerHTML = "";
+      document.getElementById("btnBuilderNext").classList.add("hidden");
+      renderBuilderZones();
+    }
+
+    function renderBuilderZones() {
+      const ans = document.getElementById("builderAnswer");
+      const bank = document.getElementById("builderBank");
+
+      ans.innerHTML = builderPicked.length
+        ? builderPicked.map((w, i) => `<button onclick="unpickWord(${i})" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-xs font-bold">${w.text}</button>`).join("")
+        : `<span class="text-xs opacity-50">Toca las palabras abajo...</span>`;
+
+      bank.innerHTML = builderTarget.bank.filter(w => !w.used)
+        .map(w => `<button onclick="pickWord(${w.id})" class="glass px-3 py-1.5 rounded-xl text-xs font-bold active:scale-95 transition">${w.text}</button>`).join("");
+    }
+
+    window.pickWord = (id) => {
+      const w = builderTarget.bank.find(x => x.id === id);
+      if (!w || w.used) return;
+      w.used = true;
+      builderPicked.push(w);
+      renderBuilderZones();
+    };
+
+    window.unpickWord = (idx) => {
+      const [w] = builderPicked.splice(idx, 1);
+      w.used = false;
+      renderBuilderZones();
+    };
+
+    function loadMicPhrase() {
+      const pool = getDay(currentDay).phrases;
+      micTarget = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById("micTargetEn").textContent = micTarget.en;
+      document.getElementById("micTargetPh").textContent = micTarget.ph;
+      document.getElementById("micTargetEs").textContent = micTarget.es;
+      document.getElementById("micStatus").textContent = "Toca el micrófono y lee la frase en inglés";
+      document.getElementById("micResult").classList.add("hidden");
+    }
+
+    function calcSimilarity(a, b) {
+      const clean = s => s.toLowerCase().replace(/[^a-z0-9\s']/g, "").split(/\s+/).filter(Boolean);
+      const wa = clean(a);
+      const wb = clean(b);
+      if (!wb.length) return 0;
+      const matches = wb.filter(w => wa.includes(w)).length;
+      return Math.round((matches / wb.length) * 100);
+    }
+
+    function toggleMicRecord() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById("micStatus");
+      const btn = document.getElementById("btnMicRecord");
+      const resEl = document.getElementById("micResult");
+
+      if (!SpeechRec) {
+        statusEl.textContent = "Tu navegador no soporta reconocimiento de voz.";
+        resEl.classList.remove("hidden");
+        resEl.innerHTML = `<p class="text-amber-400 font-bold">⚠️ Consejo:</p><p class="opacity-80">Prueba abrir la app en Google Chrome o usa el botón de audio para repetir en voz alta.</p>`;
+        return;
+      }
+
+      if (isRecording && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRec();
+      recognition.lang = "en-US";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      recognition.onstart = () => {
+        isRecording = true;
+        btn.classList.add("mic-recording");
+        statusEl.textContent = "Escuchando... habla ahora";
+      };
+
+      recognition.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        const pct = calcSimilarity(spoken, micTarget.en);
+        if (pct >= 70) addXP(15);
+        resEl.classList.remove("hidden");
+        resEl.innerHTML = `
+          <p><span class="opacity-65">Dijiste:</span> <strong>"${spoken}"</strong></p>
+          <p class="text-sm font-extrabold ${pct >= 70 ? "text-emerald-400" : "text-amber-400"}">
+            Precisión: ${pct}% ${pct >= 70 ? "🎉 +15 XP" : "— Inténtalo una vez más"}
+          </p>
+        `;
+      };
+
+      recognition.onerror = () => {
+        statusEl.textContent = "No se pudo escuchar. Verifica el permiso del micrófono.";
+      };
+
+      recognition.onend = () => {
+        isRecording = false;
+        btn.classList.remove("mic-recording");
+        statusEl.textContent = "Toca el micrófono para volver a intentar";
+      };
+
+      recognition.start();
+    }
+
+    /* ======================================================
+       REPASO INTELIGENTE (SRS)
+       ====================================================== */
+    function renderSRSList() {
+      updateCounters();
+      const box = document.getElementById("srsList");
+      const ids = srsTab === "hard" ? state.srsHard : state.favorites;
+      const items = allPhrases().filter(p => ids.includes(p.id));
+
+      if (!items.length) {
+        box.innerHTML = `
+          <div class="glass rounded-3xl p-6 text-center">
+            <p class="text-3xl mb-2">${srsTab === "hard" ? "🎉" : "⭐"}</p>
+            <p class="text-xs opacity-75">
+              ${srsTab === "hard" ? "No tienes frases difíciles pendientes. Marca 'Me cuesta' en cualquier tarjeta para repasarla aquí." : "Aún no tienes frases favoritas. Toca '☆ Favorita' en una tarjeta."}
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = items.map(p => `
+        <div class="glass rounded-2xl p-3.5 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <p class="text-sm font-bold truncate">${p.en}</p>
+            <p class="text-[11px] text-cyan-400 font-medium">${p.ph}</p>
+            <p class="text-xs opacity-70">${p.es} • Día ${p.day}</p>
+          </div>
+          <div class="flex gap-1.5 shrink-0">
+            <button onclick="speak('${p.en.replace(/'/g, "\\'")}', 0.85)" class="glass w-9 h-9 rounded-xl flex items-center justify-center text-sm">🔊</button>
+            <button onclick="removeSrsItem('${p.id}')" class="glass w-9 h-9 rounded-xl flex items-center justify-center text-xs text-rose-400">✕</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    window.removeSrsItem = (id) => {
+      if (srsTab === "hard") state.srsHard = state.srsHard.filter(x => x !== id);
+      else state.favorites = state.favorites.filter(x => x !== id);
+      saveState();
+      renderSRSList();
+      showToast("Frase quitada de la lista");
+    };
+
+    /* ======================================================
+       EVENT LISTENERS
+       ====================================================== */
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById("btnGoToday").addEventListener("click", (e) => {
+      openDay(Number(e.currentTarget.dataset.day) || 1);
+    });
+
+    document.querySelectorAll(".week-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        activeWeek = Number(tab.dataset.week);
+        document.querySelectorAll(".week-tab").forEach(t => {
+          const active = Number(t.dataset.week) === activeWeek;
+          t.classList.toggle("bg-gradient-to-r", active);
+          t.classList.toggle("from-cyan-500", active);
+          t.classList.toggle("to-blue-600", active);
+          t.classList.toggle("text-white", active);
+          t.classList.toggle("opacity-70", !active);
+        });
+        renderDaysList();
+      });
+    });
+
+    document.getElementById("btnSelectDayModal").addEventListener("click", () => switchTab("home"));
+    document.getElementById("flashcard").addEventListener("click", (e) => e.currentTarget.classList.toggle("rotate-y-180"));
+    document.getElementById("btnAudioNormal").addEventListener("click", () => speak(getDay(currentDay).phrases[cardIdx].en, 1.0));
+    document.getElementById("btnAudioSlow").addEventListener("click", () => speak(getDay(currentDay).phrases[cardIdx].en, 0.7));
+
+    document.getElementById("btnPrevCard").addEventListener("click", () => {
+      const len = getDay(currentDay).phrases.length;
+      cardIdx = (cardIdx - 1 + len) % len;
+      renderFlashcard();
+    });
+    document.getElementById("btnNextCard").addEventListener("click", () => {
+      const len = getDay(currentDay).phrases.length;
+      cardIdx = (cardIdx + 1) % len;
+      renderFlashcard();
+    });
+
+    document.getElementById("btnToggleFav").addEventListener("click", () => {
+      const id = getDay(currentDay).phrases[cardIdx].id;
+      if (state.favorites.includes(id)) {
+        state.favorites = state.favorites.filter(x => x !== id);
+        showToast("Quitada de favoritas");
+      } else {
+        state.favorites.push(id);
+        showToast("⭐ Guardada en favoritas");
+      }
+      saveState();
+      updateCounters();
+      renderFlashcard();
+    });
+
+    document.getElementById("btnSrsHard").addEventListener("click", () => {
+      const id = getDay(currentDay).phrases[cardIdx].id;
+      if (!state.srsHard.includes(id)) state.srsHard.push(id);
+      saveState();
+      updateCounters();
+      showToast("Añadida a Repaso SRS 🧠");
+    });
+
+    document.getElementById("btnSrsEasy").addEventListener("click", () => {
+      const id = getDay(currentDay).phrases[cardIdx].id;
+      state.srsHard = state.srsHard.filter(x => x !== id);
+      addXP(5);
+      showToast("¡Bien! +5 XP");
+      const len = getDay(currentDay).phrases.length;
+      cardIdx = (cardIdx + 1) % len;
+      renderFlashcard();
+    });
+
+    document.getElementById("btnCompleteDay").addEventListener("click", () => {
+      if (!state.completedDays.includes(currentDay)) {
+        state.completedDays.push(currentDay);
+        addXP(50);
+        showToast(`¡Día ${currentDay} completado! +50 XP 🎉`);
+      } else {
+        showToast("Este día ya está completado");
+      }
+      renderFlashcard();
+    });
+
+    document.querySelectorAll(".practice-mode-btn").forEach(b => {
+      b.addEventListener("click", () => loadPracticeMode(b.dataset.pmode));
+    });
+
+    document.getElementById("btnQuizListenToggle").addEventListener("click", (e) => {
+      quizListenOnly = !quizListenOnly;
+      e.currentTarget.textContent = quizListenOnly ? "📝 Modo texto" : "🎧 Solo audio";
+      loadQuizQuestion();
+    });
+    document.getElementById("btnQuizPlayAudio").addEventListener("click", () => {
+      if (currentQuizTarget) speak(currentQuizTarget.en, 0.9);
+    });
+    document.getElementById("btnQuizNext").addEventListener("click", loadQuizQuestion);
+
+    document.getElementById("btnBuilderClear").addEventListener("click", () => {
+      builderPicked = [];
+      builderTarget.bank.forEach(w => w.used = false);
+      renderBuilderZones();
+      document.getElementById("builderFeedback").innerHTML = "";
+    });
+    document.getElementById("btnBuilderCheck").addEventListener("click", () => {
+      const attempt = builderPicked.map(w => w.text).join(" ").toLowerCase();
+      const target = builderTarget.words.join(" ").toLowerCase();
+      const fb = document.getElementById("builderFeedback");
+      if (attempt === target) {
+        addXP(15);
+        speak(builderTarget.en, 1.0);
+        fb.innerHTML = `<div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 text-xs font-bold text-center">¡Perfecto! +15 XP 🎉</div>`;
+        document.getElementById("btnBuilderNext").classList.remove("hidden");
+      } else {
+        fb.innerHTML = `<div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-400 text-xs font-bold text-center">Casi... revisa el orden e inténtalo de nuevo.</div>`;
+      }
+    });
+    document.getElementById("btnBuilderNext").addEventListener("click", loadBuilderQuestion);
+
+    document.getElementById("btnMicHear").addEventListener("click", () => {
+      if (micTarget) speak(micTarget.en, 0.9);
+    });
+    document.getElementById("btnMicRecord").addEventListener("click", toggleMicRecord);
+    document.getElementById("btnMicNext").addEventListener("click", loadMicPhrase);
+
+    document.getElementById("btnSrsFilterHard").addEventListener("click", () => {
+      srsTab = "hard";
+      document.getElementById("btnSrsFilterHard").className = "flex-1 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30";
+      document.getElementById("btnSrsFilterFav").className = "flex-1 py-2 rounded-xl text-xs font-bold glass";
+      renderSRSList();
+    });
+    document.getElementById("btnSrsFilterFav").addEventListener("click", () => {
+      srsTab = "fav";
+      document.getElementById("btnSrsFilterFav").className = "flex-1 py-2 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30";
+      document.getElementById("btnSrsFilterHard").className = "flex-1 py-2 rounded-xl text-xs font-bold glass";
+      renderSRSList();
+    });
+    document.getElementById("btnSrsQuizStart").addEventListener("click", () => {
+      quizSrsPool = true;
+      practiceMode = "quiz";
+      switchTab("practice");
+    });
+
+    document.getElementById("btnShareWA").addEventListener("click", () => {
+      const msg = `🔥 Mi avance en EnglishLab • Diario:\n• Nivel actual: A1 (${state.completedDays.length}/30 días)\n• Racha diaria: ${state.streak} día(s)\n• Puntos XP: ${state.xp}\n¡Camino a C1!`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
+    });
+
+    document.getElementById("btnResetAll").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.remove("hidden");
+    });
+    document.getElementById("btnCancelReset").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.add("hidden");
+    });
+    document.getElementById("btnConfirmReset").addEventListener("click", () => {
+      state = { ...defaultState, theme: state.theme };
+      saveState();
+      document.getElementById("confirmModal").classList.add("hidden");
+      updateCounters();
+      renderRoadmap();
+      renderDaysList();
+      showToast("Progreso reiniciado");
+    });
+
+    /* INIT */
+    applyTheme();
+    updateCounters();
+    renderRoadmap();
+    renderDaysList();
+  </script>
+</body>
+</html>
